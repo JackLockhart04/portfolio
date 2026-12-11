@@ -1,0 +1,93 @@
+---
+name: Security Advising and Testing
+heading: Capstone Security Advising and Testing
+image: /assets/projects/security-advising-testing/security-lifecycle.svg
+imageAlt: Secure software lifecycle showing design review, automated scanning, manual testing, and remediation
+imageBordered: true
+skills:
+  - Security Architecture
+  - SAST
+  - DAST
+  - Penetration Testing
+  - Secure Development
+description: Security advising and application testing for three capstone development teams, covering architecture reviews, automated scanning, manual penetration testing, remediation, and secure development practices.
+order: 4
+---
+
+<ProjectPanel>
+  As part of my capstone design course, I worked on a cybersecurity team
+  responsible for supporting three software development teams throughout their
+  projects. Our role was to build security into each project from the design
+  stage through final testing, communicate risks clearly, and help the teams
+  remediate the vulnerabilities we identified.
+
+  The projects included Rescue Link, which integrates with Team Awareness Kit
+  (TAK) and lets a lost hiker share their location with a rescuer through a text
+  message link; Capstone Design Manager, a platform for coordinating students,
+  professors, sponsors, project assignments, and course materials; and a
+  healthcare company website involving payments, email, scheduling, and HIPAA
+  compliance. The healthcare company is intentionally unnamed to preserve
+  confidentiality.
+</ProjectPanel>
+
+<ProjectPanel>
+  ## Security methodology
+
+  We began by reviewing each project's proposed architecture, including its
+  servers, databases, trust boundaries, and data flows. This allowed us to
+  identify security requirements and design risks before they became embedded
+  in the implementation.
+
+  During development, I applied the following testing process to successive
+  software versions:
+
+  1. **Static application security testing (SAST):** I used SonarQube to find
+     code-quality and security issues and Trivy to identify vulnerable
+     dependencies.
+  2. **AI-assisted security review:** I alternated between ChatGPT and Claude to
+     review the application and the SAST results for additional areas to
+     investigate. I treated the generated findings as leads and manually
+     validated them rather than accepting them as confirmed vulnerabilities.
+  3. **Dynamic application security testing (DAST):** I manually performed
+     penetration testing against the running applications. I attempted to
+     reproduce promising issues from the earlier reviews and tested other
+     attacks relevant to each application's technology, data, and threat model.
+
+  We also advised the teams on secure development practices, including
+  responsible AI use, GitHub branch protection, automated repository scanning,
+  and incorporating security work early in the development process.
+</ProjectPanel>
+
+<ProjectPanel>
+  ## Common findings
+
+  - **Broken access control:** Applications sometimes authenticated users
+    without verifying that they were authorized to perform the requested action.
+  - **Insecure configuration:** We found unnecessary open ports, missing
+    firewall restrictions, externally exposed services that only needed local
+    access, and default credentials.
+  - **Poor data handling:** Rescue Link placed phone numbers and frequently
+    updated location data in general application logs. The healthcare project
+    attempted to send protected health information through an email service
+    that was not appropriate for HIPAA-regulated data.
+
+  We documented these findings, explained their impact, and worked with each
+  development team on practical remediation. An important part of my role was
+  communicating technical risk to people with different levels of security
+  knowledge without making the conversation adversarial.
+</ProjectPanel>
+
+<ProjectPanel>
+  ## Result
+
+  By the end of the capstone, each team had addressed the vulnerabilities we
+  identified and improved its development process. Our final architecture,
+  static-analysis, AI-assisted, and manual testing passes did not identify
+  additional vulnerabilities within the agreed scope.
+
+  The project strengthened both my application security skills and my ability
+  to present security findings constructively. I learned that successful
+  security advising requires more than finding a flaw: it also requires
+  explaining why the issue matters, recommending a realistic fix, and helping
+  developers verify that the remediation works.
+</ProjectPanel>
